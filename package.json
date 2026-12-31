@@ -1,0 +1,11 @@
+{
+  "name": "pandao-family-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "老照片配家人的话，做成会动的短片。照片和声音不离开设备。",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "node serve.cjs",
+    "test": "node --test tests/core.test.cjs tests/i18n.test.cjs"
+  }
+}

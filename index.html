@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#14513a">
+<meta name="description" content="Pick a few old photos, record a family member talking, and get a short moving film. No install, no sign-up. Your photos and voice stay on your device.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Told in Photos · Old photos with a loved one's voice</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11h6M7 14.5h10M15.5 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-nodl" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z" fill="currentColor"/><circle cx="12" cy="9.8" r="2.4" fill="#fff"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-portrait" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-landscape" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<noscript><p class="noscript">Please turn on JavaScript to use this page. · 请打开浏览器的脚本功能后再用。</p></noscript>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./">
+      <span class="brand-ico"><svg><use href="#i-film"/></svg></span>
+      <span class="brand-name" data-t="appName">Told in Photos</span>
+    </a>
+    <div class="lang">
+      <button id="langBtn" class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <svg class="ico"><use href="#i-globe"/></svg><span id="langName">English</span><svg class="ico sm"><use href="#i-chev"/></svg>
+      </button>
+      <ul id="langList" class="lang-list" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-t="headline">Turn old photos and a loved one's voice into a short film</h1>
+    <p class="lead" data-t="tagline"></p>
+    <ul class="badges">
+      <li class="badge b1"><svg class="ico"><use href="#i-nodl"/></svg><span data-t="badgeInstall"></span></li>
+      <li class="badge b2"><svg class="ico"><use href="#i-user"/></svg><span data-t="badgeSignup"></span></li>
+      <li class="badge b3"><svg class="ico"><use href="#i-lock"/></svg><span data-t="badgeLocal"></span></li>
+    </ul>
+    <button id="demoBtn" class="btn ghost demo" type="button"><svg class="ico"><use href="#i-play"/></svg><span data-t="demo"></span></button>
+  </section>
+
+  <div class="grid">
+    <section class="studio">
+      <div class="studio-card">
+        <div class="studio-bar">
+          <span class="studio-title" data-t="appName"></span>
+          <span id="demoChip" class="chip demo-chip" hidden><span data-t="demoOn"></span></span>
+          <button id="barSave" class="pill" type="button"><svg class="ico"><use href="#i-save"/></svg><span data-t="go"></span></button>
+        </div>
+        <div id="stage" class="stage portrait">
+          <canvas id="preview" width="540" height="960"></canvas>
+          <div id="stageEmpty" class="stage-empty"><svg class="ico xl"><use href="#i-photo"/></svg><span data-t="previewEmpty"></span></div>
+          <div id="pinLayer" class="pin-layer" hidden>
+            <p class="pin-hint" data-t="pinHint"></p>
+            <div class="pin-box"><canvas id="pinCanvas"></canvas></div>
+            <button id="pinCancel" class="btn quiet light" type="button" data-t="close"></button>
+          </div>
+        </div>
+        <div class="thumbs-row">
+          <ol id="thumbs" class="thumbs" aria-describedby="dragHint"></ol>
+          <button id="addMore" class="thumb-add" type="button" hidden><svg class="ico"><use href="#i-plus"/></svg><span class="sr" data-t="s1More"></span></button>
+        </div>
+        <div class="voice-row">
+          <span class="voice-label"><span class="vico"><svg class="ico"><use href="#i-mic"/></svg></span><span data-t="s2"></span></span>
+          <span class="lock"><svg class="ico sm"><use href="#i-lock"/></svg><span data-t="badgeLocal"></span></span>
+        </div>
+        <canvas id="wave" class="wave" width="800" height="72" aria-hidden="true"></canvas>
+        <div class="player">
+          <button id="playBtn" class="play" type="button"><svg class="ico"><use href="#i-play"/></svg><span class="sr" data-t="play"></span></button>
+          <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1">
+          <span id="timeLbl" class="time">0:00 / 0:00</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="steps">
+      <section id="step1" class="step c1">
+        <header class="step-h"><span class="step-ico"><svg><use href="#i-photo"/></svg></span><div><h2><span class="num">1</span><span data-t="s1"></span></h2><p class="hint" data-t="s1Hint"></p></div></header>
+        <div class="step-b">
+          <label class="btn primary file" id="photoLbl"><svg class="ico"><use href="#i-photo"/></svg><span data-t="s1Btn"></span><input id="photoInput" type="file" accept="image/*,.heic,.heif" multiple></label>
+          <p id="dragHint" class="small" data-t="s1Drag" hidden></p>
+          <p id="depthMsg" class="small" aria-live="polite"></p>
+          <div id="photoErr" class="alert" role="alert" hidden></div>
+        </div>
+      </section>
+
+      <section id="step2" class="step c2">
+        <header class="step-h"><span class="step-ico"><svg><use href="#i-mic"/></svg></span><div><h2><span class="num">2</span><span data-t="s2"></span></h2><p class="hint" data-t="s2Hint"></p></div></header>
+        <div class="step-b">
+          <label class="field"><span data-t="speakLang"></span>
+            <select id="speakLang"></select>
+          </label>
+          <div class="row" id="voiceBtns">
+            <button id="recBtn" class="btn primary" type="button"><svg class="ico"><use href="#i-mic"/></svg><span data-t="record"></span></button>
+            <label class="btn secondary file" id="audioLbl"><svg class="ico"><use href="#i-upload"/></svg><span data-t="upload"></span><input id="audioInput" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.webm,.amr"></label>
+            <button id="typeBtn" class="btn quiet" type="button"><svg class="ico"><use href="#i-type"/></svg><span data-t="type"></span></button>
+          </div>
+          <div id="recUI" class="rec" hidden>
+            <span class="rec-dot" aria-hidden="true"></span><span id="recTime" class="rec-time"></span><span class="small" data-t="recLimit"></span>
+            <button id="stopBtn" class="btn danger" type="button"><svg class="ico"><use href="#i-stop"/></svg><span data-t="stop"></span></button>
+          </div>
+          <div id="typeUI" class="type-ui" hidden>
+            <textarea id="typeText" rows="4"></textarea>
+            <button id="typeOk" class="btn primary" type="button" data-t="typeOk"></button>
+          </div>
+          <p id="voiceInfo" class="voice-info" hidden></p>
+          <div id="voiceErr" class="alert" role="alert" hidden><p id="voiceErrText"></p><button id="useFirst" class="btn secondary" type="button" data-t="useFirst" hidden></button></div>
+          <div class="bgm-box">
+            <label class="field"><span class="bgm-title"><svg class="ico sm"><use href="#i-music"/></svg><span data-t="bgmLbl"></span></span>
+              <select id="bgmSelect"></select>
+            </label>
+            <p class="small" data-t="bgmHint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="step3" class="step c3">
+        <header class="step-h"><span class="step-ico"><svg><use href="#i-cc"/></svg></span><div><h2><span class="num">3</span><span data-t="s3"></span></h2><p class="hint" data-t="s3Hint"></p></div></header>
+        <div class="step-b">
+          <p id="asrNote" class="small" hidden></p>
+          <button id="asrBtn" class="btn primary" type="button" hidden><svg class="ico"><use href="#i-cc"/></svg><span data-t="asrGo"></span></button>
+          <div id="asrProg" class="prog" hidden><div class="bar"><i id="asrBar"></i></div><span id="asrLbl" class="small" aria-live="polite"></span></div>
+          <div id="asrErr" class="alert" role="alert" hidden></div>
+          <p id="noWords" class="small muted" data-t="noWords"></p>
+          <div id="words" class="words" hidden></div>
+          <p id="pinCount" class="small" hidden></p>
+        </div>
+      </section>
+
+      <section id="step4" class="step c4">
+        <header class="step-h"><span class="step-ico"><svg><use href="#i-save"/></svg></span><div><h2><span class="num">4</span><span data-t="s4"></span></h2><p class="hint" data-t="s4Hint"></p></div></header>
+        <div class="step-b">
+          <div class="seg" role="radiogroup">
+            <button id="oPortrait" class="seg-b" type="button" role="radio" aria-checked="true"><svg class="ico"><use href="#i-portrait"/></svg><span data-t="portrait"></span><span class="dim">1080×1920</span></button>
+            <button id="oLandscape" class="seg-b" type="button" role="radio" aria-checked="false"><svg class="ico"><use href="#i-landscape"/></svg><span data-t="landscape"></span><span class="dim">1920×1080</span></button>
+          </div>
+          <button id="saveBtn" class="btn primary big" type="button"><svg class="ico"><use href="#i-save"/></svg><span data-t="go"></span></button>
+          <div id="saveProg" class="prog" hidden><div class="bar"><i id="saveBar"></i></div><span id="saveLbl" class="small" aria-live="polite"></span>
+            <button id="cancelBtn" class="btn quiet" type="button" data-t="cancel"></button></div>
+          <p id="saveNote" class="small" hidden></p>
+          <div id="saveDone" class="done" hidden>
+            <p id="savedLbl" class="ok"></p>
+            <div class="row">
+              <a id="dlLink" class="btn primary" download><svg class="ico"><use href="#i-save"/></svg><span data-t="download"></span></a>
+              <button id="shareBtn" class="btn secondary" type="button" hidden><svg class="ico"><use href="#i-share"/></svg><span data-t="share"></span></button>
+            </div>
+          </div>
+          <div id="saveErr" class="alert" role="alert" hidden></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-in">
+    <h3 id="sheetTitle" data-t="editTitle"></h3>
+    <input id="wordInput" class="word-input" type="text" autocomplete="off" spellcheck="false">
+    <div class="field">
+      <span data-t="editTime"></span>
+      <div class="row tight">
+        <button id="tEarlier" class="btn quiet sm" type="button" data-t="editEarlier"></button>
+        <input id="wordTime" type="range" min="0" max="180" step="0.05">
+        <button id="tLater" class="btn quiet sm" type="button" data-t="editLater"></button>
+      </div>
+      <span id="wordTimeLbl" class="small"></span>
+    </div>
+    <div class="pin-ctl">
+      <button id="pinBtn" class="btn secondary" type="button"><svg class="ico"><use href="#i-pin"/></svg><span id="pinBtnLbl" data-t="pin"></span></button>
+      <button id="pinDel" class="btn quiet" type="button" data-t="pinDel" hidden></button>
+      <p id="pinTip" class="small" hidden></p>
+    </div>
+    <div class="row end">
+      <button id="wordDel" class="btn quiet danger-t" type="button" data-t="editDel"></button>
+      <button id="wordSave" class="btn primary" type="button" data-t="editSave"></button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p><svg class="ico sm"><use href="#i-lock"/></svg> <span data-t="footLocal"></span></p>
+  <p><a href="THIRD_PARTY_NOTICES.md" data-t="footNotices"></a> · <a href="LICENSE" data-t="footLicense"></a> · PANDAO</p>
+</footer>
+
+<canvas id="exportCanvas" class="offscreen" width="1080" height="1920" aria-hidden="true"></canvas>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="vendor/mp4-muxer/mp4-muxer.js"></script>
+<script src="core.js"></script>
+<script src="i18n.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body></html>
