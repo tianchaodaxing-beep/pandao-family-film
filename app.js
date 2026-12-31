@@ -7,7 +7,7 @@
 
   const S = {
     lang: "en", speak: "en", photos: [], audio: null, typed: "", words: [], orient: "portrait",
-    bgm: "warm-piano", bgmBuf: null,
+    bgm: "warm-piano", bgmBuf: null, customBgmBuf: null, customBgmName: "", customBgmKey: 0,
     demo: false, exported: true, t: 0, playing: false, mix: null, mixKey: "", film: null, uid: 0,
     pendingLong: null, depthBusy: false, depthFailed: false, editIdx: -1, pinWord: -1, abort: null, exporting: false,
   };
@@ -66,9 +66,17 @@
       o.value = item.id; o.textContent = tt(item.key);
       sel.appendChild(o);
     }
+    if (S.customBgmBuf) {
+      const o = document.createElement("option");
+      o.value = "custom";
+      const shortName = S.customBgmName.length > 26 ? S.customBgmName.slice(0, 23) + "…" : S.customBgmName;
+      o.textContent = tt("bgmCustom", { name: shortName });
+      sel.appendChild(o);
+    }
     sel.value = S.bgm;
   }
   async function ensureBgm() {
+    if (S.bgm === "custom") { S.bgmBuf = S.customBgmBuf; return S.customBgmBuf; }
     const item = BGM_LIST.find(x => x.id === S.bgm);
     if (!item || !item.url) { S.bgmBuf = null; return null; }
     try {
@@ -78,14 +86,32 @@
     } catch (e) { console.warn("bgm", e); return null; }
   }
   async function setBgm(id) {
-    if (!BGM_LIST.some(x => x.id === id)) return;
+    if (id !== "custom" && !BGM_LIST.some(x => x.id === id)) return;
+    if (id === "custom" && !S.customBgmBuf) return;
     const wasPlaying = S.playing;
     if (wasPlaying) pause();
-    S.bgm = id; S.bgmBuf = null; S.mix = null; S.mixKey = "";
+    setMsg($("bgmErr"), null);
+    S.bgm = id; S.bgmBuf = id === "custom" ? S.customBgmBuf : null; S.mix = null; S.mixKey = "";
     if ($("bgmSelect")) $("bgmSelect").value = id;
     await ensureBgm();
     if (S.film) await ensureMix();
     if (wasPlaying) play();
+  }
+  async function bgmFromFile(file) {
+    setMsg($("bgmErr"), null);
+    try {
+      const buf = await E.decodeAudio(await file.arrayBuffer());
+      if (!buf || !buf.duration) throw new Error("empty");
+      S.customBgmBuf = buf;
+      S.customBgmName = file.name || "audio";
+      S.customBgmKey += 1;
+      S.bgm = "custom";
+      renderBgmSelect();
+      await setBgm("custom");
+    } catch (e) {
+      console.warn("custom bgm", e);
+      setMsg($("bgmErr"), "bgmBad");
+    }
   }
   function renderLangList() {
     const ul = $("langList");
@@ -585,7 +611,7 @@
   async function ensureMix() {
     const bgmBuf = S.bgm !== "none" ? (S.bgmBuf || await ensureBgm()) : null;
     if (!S.audio && !bgmBuf) { S.mix = null; S.mixKey = ""; return null; }
-    const key = [S.audio ? S.audio.dur.toFixed(3) : "0", S.film.total.toFixed(3), S.bgm, bgmBuf ? 1 : 0].join("|");
+    const key = [S.audio ? S.audio.dur.toFixed(3) : "0", S.film.total.toFixed(3), S.bgm, S.bgm === "custom" ? S.customBgmKey : 0, bgmBuf ? 1 : 0].join("|");
     if (S.mixKey === key && S.mix) return S.mix;
     S.mixKey = key;
     const mix = await E.filmAudio(S.audio ? S.audio.buffer : null, S.film.total, S.audio ? S.audio.dur : 0, bgmBuf);
@@ -906,6 +932,7 @@
     $("typeOk").addEventListener("click", () => { const v = $("typeText").value.trim(); if (!v) return voiceErr("needWords"); setTyped(v); $("typeUI").hidden = true; });
     $("useFirst").addEventListener("click", () => { const b = S.pendingLong; S.pendingLong = null; clearVoiceErr(); if (b) useAudio(b, C.MAX_SECONDS); });
     $("bgmSelect").addEventListener("change", ev => { setBgm(ev.target.value); });
+    $("bgmFileInput").addEventListener("change", ev => { const f = ev.target.files[0]; if (f) bgmFromFile(f); ev.target.value = ""; });
 
     $("asrBtn").addEventListener("click", runAsr);
     $("words").addEventListener("click", ev => { const b = ev.target.closest(".word"); if (b) openSheet(+b.dataset.i); });

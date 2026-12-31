@@ -52,8 +52,9 @@
     footLocal: "全程在你的设备上完成：照片和声音不上传，不注册，不用安装。",
     footNotices: "第三方许可", footLicense: "许可",
     demoText: "车链子一掉，爷爷从来不多说话。蹲在院子水泥地上，弄得满手黑机油，低头就给装回去。手还没洗干净，大拇指还带着黑印，进屋就给我切了块凉水冰着的西瓜。吃完，俩人就坐单元门台阶上，他摇着蒲扇，一直坐到天黑。",
-    bgmLbl: "背景音乐", bgmHint: "说话时自动调轻，不压人声；不录音也能配着字幕放",
+    bgmLbl: "背景音乐", bgmHint: "说话时自动调轻，不压人声；也可以自带本地音乐，歌只在你电脑里合成，网站不存歌",
     bgmWarm: "暖心钢琴（默认）", bgmGuitar: "夏夜吉他", bgmQuiet: "轻柔回忆", bgmNone: "不加配乐",
+    bgmUpload: "自带本地配乐", bgmCustom: "自带：{name}", bgmBad: "这首歌打不开，换一个 MP3、M4A 或 WAV 音频试试。",
   };
 
   L.en = {
@@ -104,8 +105,9 @@
     footLocal: "Everything happens on your device: nothing is uploaded, no account, nothing to install.",
     footNotices: "Third-party licenses", footLicense: "License",
     demoText: "Whenever the bike chain slipped off, Grandpa never said much. He squatted on the courtyard concrete and put it right back on, hands black with grease. Before washing up, thumb still smudged, he went inside and sliced me cold watermelon from the basin. Afterward we sat on the front steps while he waved his palm fan until dark.",
-    bgmLbl: "Background music", bgmHint: "Softens automatically while speaking so every word stays clear",
+    bgmLbl: "Background music", bgmHint: "Softens automatically while speaking. You can also pick your own local music—mixed on your device, never uploaded.",
     bgmWarm: "Warm piano (default)", bgmGuitar: "Summer guitar", bgmQuiet: "Quiet memories", bgmNone: "No music",
+    bgmUpload: "Use my music", bgmCustom: "My music: {name}", bgmBad: "Couldn't read that audio file. Try an MP3, M4A, or WAV track.",
   };
 
   L.es = {
@@ -156,8 +158,9 @@
     footLocal: "Todo pasa en tu dispositivo: no se sube nada, sin cuenta y sin instalar.",
     footNotices: "Licencias de terceros", footLicense: "Licencia",
     demoText: "Cada vez que se salía la cadena de la bici, el abuelo no decía nada. Se agachaba en el patio y la volvía a poner con las manos llenas de grasa. Sin lavárselas del todo, entraba a cortarme una sandía bien fría. Luego nos sentábamos en los escalones con su abanico de palma hasta que anochecía.",
-    bgmLbl: "Música de fondo", bgmHint: "Baja sola cuando hablan para que la voz se oiga clara",
+    bgmLbl: "Música de fondo", bgmHint: "Baja sola cuando hablan; también puedes elegir tu propia canción local sin subirla al sitio",
     bgmWarm: "Piano cálido (por defecto)", bgmGuitar: "Guitarra de verano", bgmQuiet: "Recuerdos suaves", bgmNone: "Sin música",
+    bgmUpload: "Usar mi música", bgmCustom: "Mi música: {name}", bgmBad: "No pudimos abrir ese audio. Prueba con un archivo MP3, M4A o WAV.",
   };
 
   L.ar = {
@@ -208,8 +211,9 @@
     footLocal: "كل شيء يتم على جهازك: لا يُرفع شيء، بلا حساب، وبلا تثبيت.",
     footNotices: "تراخيص الأطراف الأخرى", footLicense: "الترخيص",
     demoText: "كلما سقطت سلسلة الدراجة لم يقل جدي شيئًا. كان يجلس في الفناء ويعيدها بيدين ملطختين بالشحم، ثم يدخل قبل أن يغسلهما ليقطع لي شريحة بطيخ باردة، ونجلس معًا على الدرج يهوّي بمروحته حتى يحلّ المساء.",
-    bgmLbl: "موسيقى خلفية", bgmHint: "تهدأ تلقائيًا أثناء الكلام ليبقى الصوت واضحًا",
+    bgmLbl: "موسيقى خلفية", bgmHint: "تهدأ تلقائيًا أثناء الكلام، ويمكنك أيضًا اختيار مقطوعة من جهازك دون رفعها للموقع",
     bgmWarm: "بيانو دافئ (افتراضي)", bgmGuitar: "غيتار ليلة صيف", bgmQuiet: "ذكريات هادئة", bgmNone: "بلا موسيقى",
+    bgmUpload: "اختر موسيقاي", bgmCustom: "موسيقاي: {name}", bgmBad: "تعذّر فتح هذا الملف الصوتي. جرّب MP3 أو M4A أو WAV.",
   };
 
   L.hi = {
@@ -260,8 +264,9 @@
     footLocal: "सब कुछ आपके डिवाइस पर होता है: कुछ अपलोड नहीं होता, न खाता, न इंस्टॉल।",
     footNotices: "तीसरे पक्ष के लाइसेंस", footLicense: "लाइसेंस",
     demoText: "जब भी साइकिल की चेन उतरती, दादाजी कुछ नहीं बोलते थे। आँगन में बैठकर ग्रीस से काले हाथों से चेन चढ़ाते, हाथ धोने से पहले ही ठंडा तरबूज़ काटकर देते, और फिर हम सीढ़ियों पर बैठकर अंधेरा होने तक ताड़ के पंखे की हवा खाते रहते।",
-    bgmLbl: "बैकग्राउंड संगीत", bgmHint: "बोलते समय संगीत अपने-आप हल्का हो जाता है ताकि आवाज़ साफ़ रहे",
+    bgmLbl: "बैकग्राउंड संगीत", bgmHint: "बोलते समय संगीत हल्का हो जाता है; आप अपने डिवाइस से अपनी पसंद का गाना भी जोड़ सकते हैं (वेबसाइट पर सेव नहीं होता)",
     bgmWarm: "नर्म पियानो (डिफ़ॉल्ट)", bgmGuitar: "गर्मी की शाम गिटार", bgmQuiet: "धीमी यादें", bgmNone: "बिना संगीत",
+    bgmUpload: "मेरा संगीत चुनें", bgmCustom: "मेरा संगीत: {name}", bgmBad: "यह ऑडियो फ़ाइल नहीं खुल सकी। MP3, M4A या WAV आज़माएँ।",
   };
 
   L.pt = {
@@ -312,8 +317,9 @@
     footLocal: "Tudo acontece no seu aparelho: nada é enviado, sem conta, sem instalar.",
     footNotices: "Licenças de terceiros", footLicense: "Licença",
     demoText: "Sempre que a corrente da bicicleta soltava, o vovô não dizia quase nada. Agachava no quintal e colocava tudo no lugar com as mãos sujas de graxa. Antes mesmo de lavar, entrava para cortar uma melancia gelada, e depois ficávamos nos degraus com o leque dele até escurecer.",
-    bgmLbl: "Música de fundo", bgmHint: "Abaixa sozinha durante a fala para a voz continuar bem clara",
+    bgmLbl: "Música de fundo", bgmHint: "Abaixa sozinha durante a fala; você também pode escolher sua música local sem enviá-la ao site",
     bgmWarm: "Piano acolhedor (padrão)", bgmGuitar: "Violão de verão", bgmQuiet: "Lembranças suaves", bgmNone: "Sem música",
+    bgmUpload: "Usar minha música", bgmCustom: "Minha música: {name}", bgmBad: "Não foi possível abrir esse áudio. Tente um arquivo MP3, M4A ou WAV.",
   };
 
   L.fr = {
@@ -364,8 +370,9 @@
     footLocal: "Tout se passe sur votre appareil : rien n'est envoyé, pas de compte, rien à installer.",
     footNotices: "Licences tierces", footLicense: "Licence",
     demoText: "Chaque fois que la chaîne du vélo sautait, grand-père ne disait rien. Accroupi dans la cour, il la remettait les mains noires de cambouis. Sans même les laver tout à fait, il allait me couper une tranche de pastèque bien fraîche, puis nous restions sur les marches avec son éventail jusqu'à la nuit.",
-    bgmLbl: "Musique de fond", bgmHint: "Baisse automatiquement pendant la voix pour qu'on entende chaque mot",
+    bgmLbl: "Musique de fond", bgmHint: "Baisse pendant la voix ; vous pouvez aussi choisir votre musique locale sans l'envoyer sur le site",
     bgmWarm: "Piano chaleureux (par défaut)", bgmGuitar: "Guitare d'été", bgmQuiet: "Souvenirs doux", bgmNone: "Sans musique",
+    bgmUpload: "Ma musique locale", bgmCustom: "Ma musique : {name}", bgmBad: "Impossible de lire ce fichier audio. Essayez un MP3, M4A ou WAV.",
   };
 
   L.ja = {
@@ -416,8 +423,9 @@
     footLocal: "すべてこの端末の中で行います。アップロードなし、登録なし、インストールなし。",
     footNotices: "サードパーティーのライセンス", footLicense: "ライセンス",
     demoText: "自転車のチェーンが外れるたび、おじいちゃんは何も言わずに中庭へしゃがみ、油で真っ黒な手で直してくれた。手を洗い切る前に冷やしたスイカを切ってくれて、食べ終わると玄関の段に並んで、暗くなるまでうちわであおいでくれた。",
-    bgmLbl: "BGM（背景音楽）", bgmHint: "話している間は自動で小さくなり、声の邪魔をしません",
+    bgmLbl: "BGM（背景音楽）", bgmHint: "話している間は自動で小さくなります。手元の音楽ファイルも選べます（端末内で合成され、サイトには保存されません）",
     bgmWarm: "あたたかいピアノ（標準）", bgmGuitar: "夏の夜のギター", bgmQuiet: "やさしい思い出", bgmNone: "音楽なし",
+    bgmUpload: "手元の音楽を使う", bgmCustom: "手元の曲：{name}", bgmBad: "この音声ファイルは読み込めませんでした。MP3・M4A・WAV をお試しください。",
   };
 
   L.ko = {
@@ -468,8 +476,9 @@
     footLocal: "모든 과정이 이 기기 안에서 이뤄져요. 업로드 없음, 가입 없음, 설치 없음.",
     footNotices: "외부 라이선스", footLicense: "라이선스",
     demoText: "자전거 체인이 빠질 때마다 할아버지는 말없이 마당에 쪼그려 앉아 기름 묻은 손으로 다시 끼워 주셨다. 손을 다 씻기도 전에 시원한 수박을 썰어 주셨고, 다 먹고 나면 현관 계단에 나란히 앉아 어두워질 때까지 부채질을 해 주셨다.",
-    bgmLbl: "배경음악", bgmHint: "목소리가 나올 때 자동으로 줄어들어 말소리를 가리지 않아요",
+    bgmLbl: "배경음악", bgmHint: "말소리가 나올 때 자동으로 줄어들어요. 내 기기의 음악도 고를 수 있으며 사이트에는 저장되지 않습니다",
     bgmWarm: "따뜻한 피아노 (기본)", bgmGuitar: "여름밤 기타", bgmQuiet: "잔잔한 추억", bgmNone: "음악 없음",
+    bgmUpload: "내 음악 불러오기", bgmCustom: "내 음악: {name}", bgmBad: "오디오 파일을 열 수 없습니다. MP3, M4A 또는 WAV 파일을 사용해 보세요.",
   };
 
   L.vi = {
@@ -520,8 +529,9 @@
     footLocal: "Mọi thứ diễn ra trên máy của bạn: không tải gì lên, không cần tài khoản, không cần cài đặt.",
     footNotices: "Giấy phép bên thứ ba", footLicense: "Giấy phép",
     demoText: "Mỗi lần tuột xích xe đạp, ông chẳng nói nhiều, cứ ngồi xổm ngoài sân lắp lại với đôi tay lấm đầy dầu mỡ. Tay còn chưa kịp rửa sạch, ông đã vào nhà bổ cho tôi miếng dưa hấu mát lạnh, rồi hai ông cháu ngồi ngoài bậc thềm phe phẩy chiếc quạt mo tới tận tối.",
-    bgmLbl: "Nhạc nền", bgmHint: "Tự động nhỏ lại khi có tiếng nói để lời kể luôn rõ ràng",
+    bgmLbl: "Nhạc nền", bgmHint: "Tự động nhỏ lại khi có tiếng nói; bạn cũng có thể chọn nhạc sẵn trên máy, trang web không lưu tệp nhạc",
     bgmWarm: "Piano ấm áp (mặc định)", bgmGuitar: "Guitar đêm hè", bgmQuiet: "Ký ức dịu êm", bgmNone: "Không thêm nhạc",
+    bgmUpload: "Dùng nhạc của tôi", bgmCustom: "Nhạc của tôi: {name}", bgmBad: "Không mở được tệp âm thanh này. Hãy thử tệp MP3, M4A hoặc WAV.",
   };
 
   const ORDER = ["zh", "en", "es", "ar", "hi", "pt", "fr", "ja", "ko", "vi"];

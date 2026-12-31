@@ -131,8 +131,12 @@
           <div id="voiceErr" class="alert" role="alert" hidden><p id="voiceErrText"></p><button id="useFirst" class="btn secondary" type="button" data-t="useFirst" hidden></button></div>
           <div class="bgm-box">
             <label class="field"><span class="bgm-title"><svg class="ico sm"><use href="#i-music"/></svg><span data-t="bgmLbl"></span></span>
-              <select id="bgmSelect"></select>
+              <div class="bgm-row">
+                <select id="bgmSelect"></select>
+                <label class="btn secondary file" id="bgmUploadLbl"><svg class="ico"><use href="#i-upload"/></svg><span data-t="bgmUpload"></span><input id="bgmFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.opus,.webm"></label>
+              </div>
             </label>
+            <p id="bgmErr" class="alert" role="alert" hidden></p>
             <p class="small" data-t="bgmHint"></p>
           </div>
         </div>

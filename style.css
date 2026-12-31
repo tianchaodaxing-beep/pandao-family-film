@@ -138,6 +138,9 @@ textarea { resize: vertical; line-height: 1.55; }
 .voice-info { margin: 0; font-weight: 700; color: var(--c2); }
 .bgm-box { padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .bgm-title { display: inline-flex; align-items: center; gap: 6px; }
+.bgm-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bgm-row select { flex: 1 1 170px; min-width: 0; }
+.bgm-row .btn { flex: 0 0 auto; }
 .prog { display: grid; gap: 6px; }
 .bar { height: 10px; border-radius: 999px; background: #e7ebe6; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent, var(--g6)); border-radius: inherit; transition: width .2s; }
