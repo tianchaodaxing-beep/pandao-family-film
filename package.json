@@ -6,6 +6,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "node serve.cjs",
-    "test": "node --test tests/core.test.cjs tests/i18n.test.cjs"
+    "test": "node --test tests/core.test.cjs tests/i18n.test.cjs tests/stats.test.cjs"
   }
 }

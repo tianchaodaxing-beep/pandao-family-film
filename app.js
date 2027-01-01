@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const C = FFCore, I = FFI18n, E = FFEngine, R = FFRender;
+  const T = typeof FFStats !== "undefined" ? FFStats : null;
   const $ = id => document.getElementById(id);
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -133,6 +134,7 @@
   }
   function setLang(code) {
     if (!I.L[code]) return;
+    const changed = code !== S.lang;
     const followSpeak = S.speak === S.lang && !S.words.length && !S.audio;
     S.lang = code;
     try { localStorage.setItem("ff.lang", code); } catch {}
@@ -141,6 +143,7 @@
     applyLang();
     toggleLang(false);
     $("langBtn").focus();
+    if (changed) T && T.track("lang_switch", { lang: code });
   }
 
   /* ---------- 页面状态 ---------- */
@@ -174,10 +177,12 @@
     const room = 10 - S.photos.length;
     if (list.length > room) { list = list.slice(0, Math.max(0, room)); setMsg($("photoErr"), "photoMax"); }
     const errs = [];
+    let added = 0;
     for (const f of list) {
-      try { const p = await E.loadPhoto(f); p.id = ++S.uid; S.photos.push(p); }
+      try { const p = await E.loadPhoto(f); p.id = ++S.uid; S.photos.push(p); added++; }
       catch (e) { errs.push(e && e.code === "HEIC" ? ["heic", { name: f.name }] : ["photoBad", { name: f.name }]); }
     }
+    if (added > 0) T && T.track("create_start", { lang: S.lang, m: "photo" });
     if (errs.length) setMsg($("photoErr"), errs[0][0], errs[0][1]);
     photosChanged();
     runDepth();
@@ -318,6 +323,7 @@
     drawWave();
     rebuild();
     showAsrNote();
+    T && T.track("create_start", { lang: S.lang, m: trimmedTo !== undefined ? "record" : "audio" });
   }
   function updateVoiceInfo() {
     const el = $("voiceInfo");
@@ -378,6 +384,7 @@
     old.forEach((w, i) => { if (w.pin && S.words[i]) S.words[i].pin = w.pin; });
     clearVoiceErr();
     updateVoiceInfo(); drawWave(); renderWords(); rebuild();
+    if (!keepDemo) T && T.track("create_start", { lang: S.lang, m: "type" });
   }
 
   /* ---------- 字幕 ---------- */
@@ -799,6 +806,7 @@
       renderThumbs(); renderWords(); rebuild();
       S.t = 0; drawNow();
       runDepth();
+      T && T.track("create_start", { lang: S.lang, m: "demo" });
       $("stage").scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
       if (!reducedMotion) play();
     } finally { $("demoBtn").disabled = false; }
@@ -872,6 +880,9 @@
       $("shareBtn").onclick = () => navigator.share({ files: [file] }).catch(() => {});
       S.exported = true;
       S.lastExport = { name, size: out.blob.size, mime: out.mime, vcodec: out.vcodec, acodec: out.acodec };
+      const fmt = (/webm/i.test(out.mime) ? "webm" : "mp4");
+      const em = (S.demo ? "demo_" : "") + S.orient + "_" + fmt;
+      T && T.track("export_success", { lang: S.lang, m: em });
       link.focus();
     } catch (e) {
       if (e && e.name === "AbortError") setMsg($("saveErr"), "canceled");
@@ -971,6 +982,7 @@
   sizeStage();
   rebuild();
   drawWave();
+  T && T.track("page_view", { lang: S.lang });
   // 测试用的只读入口
-  window.__ff = { S, preview, C, E, rebuild, makeFilm, seekTo, loadDemo, exportFilm, setLang, setBgm, placePin: (x, y) => placePin(x, y) };
+  window.__ff = { S, preview, C, E, T, rebuild, makeFilm, seekTo, loadDemo, exportFilm, setLang, setBgm, placePin: (x, y) => placePin(x, y) };
 })();
